@@ -1,0 +1,162 @@
+# ====================
+# DATABASE & SECRETS
+# ====================
+.env
+.env.*
+.env.local
+*.env
+config.env
+secrets.json
+credentials.json
+*.key
+*.pem
+
+# Database backups
+*.sql
+*.dump
+*.backup
+
+# ====================
+# PYTHON
+# ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ====================
+# NODE.JS
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Production
+build/
+dist/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ====================
+# MAC
+# ====================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Thumbnails
+._*
+
+# Files
+.Spotlight-V100
+.Trashes
+
+# ====================
+# WINDOWS
+# ====================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# ====================
+# LINUX
+# ====================
+*~
+
+# Temporary files
+.trash-*
+
+# KDE
+.directory
+
+# ====================
+# CREDENTIALS & TOKENS
+# ====================
+*.token
+*.secret
+*.apikey
+api_key_*
+github_token_*
+
+# ====================
+# CACHE
+# ====================
+.cache/
+.parcel-cache/
+.eslintcache
+.node_repl_history
+
+# ====================
+# TEST & COVERAGE
+# ====================
+coverage/
+.nyc_output/
+mochawesome-report/
+
+# ====================
+# BUILD OUTPUTS
+# ====================
+.next/
+.nuxt/
+.svelte-kit/
+.output/
+
+# ====================
+# MISC
+# ====================
+# Local files
+cmd
+thinking
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local development
+.vercel
+.turbo
