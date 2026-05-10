@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
+import Header from './components/Header';
 import ArticleCard from './components/ArticleCard';
 import ArticleModal from './components/ArticleModal';
 import StatsPanel from './components/StatsPanel';
 import CrawlControls from './components/CrawlControls';
+import AutoPostPage from './components/AutoPostPage';
+import TelegramPage from './components/TelegramPage';
+import AssistantSettings from './components/AssistantSettings';
 import './App.css';
 
 function App() {
@@ -15,6 +19,7 @@ function App() {
   const [statistics, setStatistics] = useState(null);
   const [crawlStatus, setCrawlStatus] = useState(null);
   const [crawling, setCrawling] = useState(false);
+  const [activeView, setActiveView] = useState('articles'); // 'articles', 'auto-post', 'telegram', 'assistant'
 
   const sources = [
     { key: 'all', name: 'Tất cả' },
@@ -31,8 +36,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    fetchArticles();
-  }, [selectedSource, searchTerm]);
+    if (activeView === 'articles') {
+      fetchArticles();
+    }
+  }, [selectedSource, searchTerm, activeView]);
 
   const fetchStatistics = async () => {
     try {
@@ -90,47 +97,87 @@ function App() {
     checkCrawlStatus();
   };
 
+  const handleRefresh = () => {
+    fetchStatistics();
+    fetchArticles();
+    checkCrawlStatus();
+  };
+
   const filteredArticles = articles;
+
+  // Render Assistant Settings page
+  if (activeView === 'assistant') {
+    return (
+      <AssistantSettings onBack={() => setActiveView('articles')} />
+    );
+  }
+
+  // Render Telegram page
+  if (activeView === 'telegram') {
+    return (
+      <TelegramPage onBack={() => setActiveView('articles')} />
+    );
+  }
+
+  // Render Auto Post page
+  if (activeView === 'auto-post') {
+    return (
+      <AutoPostPage onBack={() => setActiveView('articles')} />
+    );
+  }
 
   if (loading && articles.length === 0) {
     return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-        <p>Đang tải dữ liệu...</p>
+      <div className="app">
+        <Header
+          showAutoPost showTelegram showAssistant
+          onAutoPost={() => setActiveView('auto-post')}
+          onTelegram={() => setActiveView('telegram')}
+          onAssistant={() => setActiveView('assistant')}
+          isAutoPostActive={activeView === 'auto-post'}
+          isTelegramActive={activeView === 'telegram'}
+          isAssistantActive={activeView === 'assistant'}
+        />
+        <div className="loading-container">
+          <div className="loading-spinner"></div>
+          <p>Đang tải dữ liệu...</p>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="error-container">
-        <h2>Đã xảy ra lỗi</h2>
-        <p>{error}</p>
-        <button onClick={fetchArticles}>Thử lại</button>
+      <div className="app">
+        <Header
+          showAutoPost showTelegram showAssistant
+          onAutoPost={() => setActiveView('auto-post')}
+          onTelegram={() => setActiveView('telegram')}
+          onAssistant={() => setActiveView('assistant')}
+          isAutoPostActive={activeView === 'auto-post'}
+          isTelegramActive={activeView === 'telegram'}
+          isAssistantActive={activeView === 'assistant'}
+        />
+        <div className="error-container">
+          <h2>Đã xảy ra lỗi</h2>
+          <p>{error}</p>
+          <button onClick={fetchArticles}>Thử lại</button>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="app">
-      <header className="header">
-        <div className="header-content">
-          <div className="logo">
-            <h1>VnExpress Admin</h1>
-            <span className="subtitle">Quản lý Tin tức Đa Nguồn</span>
-          </div>
-          <div className="header-actions">
-            <button className="refresh-btn" onClick={() => { fetchStatistics(); fetchArticles(); checkCrawlStatus(); }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <polyline points="1 20 1 14 7 14"></polyline>
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-              </svg>
-              Làm mới
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header
+        showAutoPost showTelegram showAssistant
+        onAutoPost={() => setActiveView('auto-post')}
+        onTelegram={() => setActiveView('telegram')}
+        onAssistant={() => setActiveView('assistant')}
+        isAutoPostActive={activeView === 'auto-post'}
+        isTelegramActive={activeView === 'telegram'}
+        isAssistantActive={activeView === 'assistant'}
+      />
 
       <main className="main-content">
         {/* Crawl Status Banner */}
@@ -163,7 +210,7 @@ function App() {
             {!crawlStatus.isFullyCrawled && (
               <button 
                 className="status-btn"
-                onClick={() => handleCrawlComplete()}
+                onClick={handleCrawlComplete}
                 disabled={crawling}
               >
                 {crawling ? 'Đang cào...' : 'Cào ngay'}

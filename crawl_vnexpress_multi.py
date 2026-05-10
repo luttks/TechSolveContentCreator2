@@ -19,13 +19,20 @@ import time
 import re
 import os
 
-# Cấu hình database
+# Load environment variables from .env file
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass  # If dotenv not installed, rely on system environment variables
+
+# Cấu hình database từ environment variables
 DB_CONFIG = {
-    'host': 'localhost',
-    'port': 5432,
-    'user': 'postgres',
-    'password': 'luthanh102',
-    'database': 'vnexpress_news'
+    'host': os.environ.get('DB_HOST', 'localhost'),
+    'port': int(os.environ.get('DB_PORT', 5432)),
+    'user': os.environ.get('DB_USER', 'postgres'),
+    'password': os.environ.get('DB_PASSWORD', ''),
+    'database': os.environ.get('DB_NAME', 'vnexpress_news')
 }
 
 # Danh sách các nguồn RSS

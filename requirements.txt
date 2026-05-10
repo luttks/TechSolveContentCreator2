@@ -2,11 +2,4 @@ requests==2.31.0
 beautifulsoup4==4.12.2
 psycopg2-binary==2.9.9
 lxml==4.9.3
-
-# cd /Users/luthanh/TechSolveContentCreator2
-# git init
-# git add .
-# git commit -m "Initial commit: VnExpress News Crawler"
-# git branch -M main
-# git remote add origin https://github.com/username/repo-name.git
-# git push -u origin main
+python-dotenv==1.0.0
